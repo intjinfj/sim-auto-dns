@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="seed">#3F6FD8</color>
+    <color name="ok_green">#2E7D32</color>
+    <color name="warn_red">#C62828</color>
+    <color name="launcher_bg">#3F6FD8</color>
+</resources>

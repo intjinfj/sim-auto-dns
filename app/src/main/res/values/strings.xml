@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SIM Auto DNS</string>
+
+    <string name="section_status">状态</string>
+    <string name="label_permission">WRITE_SECURE_SETTINGS 权限</string>
+    <string name="perm_granted">已授权</string>
+    <string name="perm_denied">未授权</string>
+    <string name="perm_hint">请用电脑通过 ADB 执行下面这条命令授权一次（只需一次）：</string>
+    <string name="adb_command">adb shell pm grant com.custom.simautodns android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="btn_copy_command">一键复制命令</string>
+    <string name="copied">已复制到剪贴板</string>
+    <string name="label_network">当前网络</string>
+    <string name="label_data_sub">当前上网卡 ID</string>
+    <string name="label_dns_mode">系统私人 DNS 模式</string>
+    <string name="label_dns_host">系统私人 DNS 域名</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_cellular">移动数据</string>
+    <string name="net_none">无网络</string>
+    <string name="mode_off">关闭</string>
+    <string name="mode_opportunistic">自动</string>
+    <string name="mode_hostname">指定 DNS 服务器</string>
+    <string name="unknown">未知</string>
+    <string name="not_set">（未设置）</string>
+
+    <string name="section_switch">自动切换</string>
+    <string name="label_master_switch">开启自动切换（后台常驻）</string>
+    <string name="btn_run_once">立即检测并执行一次</string>
+
+    <string name="section_target">目标 SIM 卡</string>
+    <string name="label_target_sub">已绑定的目标卡 ID</string>
+    <string name="target_unbound">未绑定。请关闭 Wi-Fi、把移动数据切到目标卡后，点下面的按钮。</string>
+    <string name="btn_bind_current">将当前上网卡设为目标卡（卡 2）</string>
+    <string name="bind_failed">读取当前上网卡失败，请确认已插卡并开启移动数据</string>
+    <string name="bind_ok">已绑定目标卡 ID：%1$d</string>
+
+    <string name="section_dns">指定 DNS（DoT）</string>
+    <string name="hint_dot_host">DoT 主机名，例如 dns.google</string>
+    <string name="btn_save">保存</string>
+    <string name="dns_saved">已保存</string>
+    <string name="dns_invalid">格式不正确：只填域名，不要包含 https://、空格或斜杠</string>
+
+    <string name="section_tools">快捷设置</string>
+    <string name="btn_battery">电池优化设置</string>
+    <string name="btn_app_details">应用详情</string>
+
+    <string name="section_logs">最近 10 条切换记录</string>
+    <string name="logs_empty">暂无记录</string>
+
+    <string name="notif_channel_name">后台监听</string>
+    <string name="notif_channel_desc">保持后台监听网络与上网卡变化（静默通知）</string>
+    <string name="notif_title">SIM Auto DNS 正在运行</string>
+    <string name="notif_text">监听网络与上网卡变化，自动切换私人 DNS</string>
+
+    <string name="need_permission_toast">尚未授权 WRITE_SECURE_SETTINGS，无法修改私人 DNS</string>
+    <string name="run_once_done">已检测：%1$s</string>
+</resources>
