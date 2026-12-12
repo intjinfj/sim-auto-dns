@@ -116,7 +116,7 @@ class DnsSwitchService : Service() {
         val connectivity = getSystemService(ConnectivityManager::class.java)
         cm = connectivity
         if (connectivity != null) {
-            // NetworkRequest includes NET_CAPABILITY_NOT_VPN by default, so VPNs are excluded.
+            // NetworkRequest excludes tunnel-type networks by default.
             wifiCallback = makeCallback("Wi-Fi").also {
                 safeRegister(connectivity, NetworkCapabilities.TRANSPORT_WIFI, it)
             }

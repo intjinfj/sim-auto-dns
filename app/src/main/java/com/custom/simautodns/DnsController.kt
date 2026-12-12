@@ -81,8 +81,8 @@ object DnsController {
     }
 
     /**
-     * Inspects every network separately instead of only activeNetwork, so a VPN
-     * (whose active network only shows TRANSPORT_VPN) cannot cause a wrong decision.
+     * Inspects every network separately instead of only activeNetwork,
+     * so tunnel-type networks cannot cause a wrong decision.
      */
     @Suppress("DEPRECATION")
     fun readNetState(context: Context): NetState {

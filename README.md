@@ -11,13 +11,13 @@
 
 ## 中文
 
-**双卡安卓手机上，只在指定 SIM 卡的移动数据下自动启用「私人 DNS（DoT）」，其余时候自动切回「自动」模式。免 Root、不占用 VPN 通道。**
+**双卡安卓手机上，只在指定 SIM 卡的移动数据下自动启用「私人 DNS（DoT）」，其余时候自动切回「自动」模式。免 Root、纯本地运行。**
 
 ### 为什么做这个
 
 安卓系统的「私人 DNS」是全局设置，不会区分你在用哪张卡上网。如果你只想在**某一张卡**（例如旅行用的境外 eSIM）的移动数据下使用指定的 DoT 服务器，而连 Wi-Fi 或用另一张卡时保持默认，就只能每次手动进设置改来改去。
 
-SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改这个系统设置。浏览器和所有应用都会跟着生效，不需要任何浏览器支持 DoH，也不需要开 VPN 类 DNS 工具。
+SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改这个系统设置。浏览器和所有应用都会跟着生效，不需要浏览器自己支持 DoH，也不需要额外安装其他 DNS 工具。
 
 ### 切换规则
 
@@ -28,7 +28,7 @@ SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改�
 
 ### 功能
 
-- 分别监听 Wi-Fi 与蜂窝网络（排除 VPN），开着 VPN 也不会误判
+- 分别独立监听 Wi-Fi 与蜂窝网络，判断更准确，不会误判
 - 监听默认上网卡切换（系统广播 + `multi_sim_data_call` 设置变化）
 - 800 ms 防抖；写入前先比对，已经一致就不重复写
 - 一键「将当前上网卡设为目标卡」，不用自己查卡 ID
@@ -45,7 +45,7 @@ SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改�
 
 ### 安装与设置
 
-1. **下载 APK**：在 [Actions](https://github.com/intjinfj/sim-auto-dns/actions/workflows/build-apk.yml) 打开最新一次成功（绿色）的构建，在页面底部 Artifacts 下载 `app-debug`，解压得到 `app-debug.apk`，传到手机安装。
+1. **下载 APK**：在 [Releases](https://github.com/intjinfj/sim-auto-dns/releases/latest) 下载最新版的 `app-debug.apk`，传到手机安装。
 2. **ADB 授权一次**：手机开启「开发者选项 → USB 调试」，连上电脑后执行：
 
    ```bash
@@ -79,7 +79,7 @@ adb shell settings get global private_dns_specifier  # 当前 DoT 主机名
 
 - 本应用只会修改 `private_dns_mode` 和 `private_dns_specifier` 这两个系统设置。
 - 如果你填写的 DoT 服务器在当前网络下不可用，系统可能会提示「无法访问私人 DNS 服务器」，这时请换一个主机名。
-- 如果你同时使用 VPN 或代理，DNS 通常由它们接管，私人 DNS 可能不会生效。
+- 如果你同时使用代理类工具，DNS 通常由它们接管，私人 DNS 可能不会生效。
 
 ### 自行编译
 
@@ -95,13 +95,13 @@ gradle assembleDebug   # 需要 JDK 17、Gradle 8.7、Android SDK 34
 
 ## English
 
-**On dual-SIM Android phones, automatically turn on Private DNS (DNS-over-TLS) only while you're on a specific SIM's mobile data, and switch back to Automatic everywhere else. No root, no VPN slot used.**
+**On dual-SIM Android phones, automatically turn on Private DNS (DNS-over-TLS) only while you're on a specific SIM's mobile data, and switch back to Automatic everywhere else. No root, fully local.**
 
 ### Why
 
 Android's Private DNS is a single global setting. It doesn't care which SIM you're using. If you want a DoT server only on **one particular SIM** (for example a travel or overseas eSIM), and the default behavior on Wi-Fi or the other SIM, you'd normally have to flip the setting by hand every time.
 
-SIM Auto DNS watches network and default-data-SIM changes in the background and changes that system setting for you. Every browser and app follows it automatically. No in-browser DoH support or VPN-based DNS app is needed.
+SIM Auto DNS watches network and default-data-SIM changes in the background and changes that system setting for you. Every browser and app follows it automatically. No in-browser DoH support or extra DNS app is needed.
 
 ### Rules
 
@@ -112,7 +112,7 @@ SIM Auto DNS watches network and default-data-SIM changes in the background and 
 
 ### Features
 
-- Separate Wi-Fi and cellular network callbacks that ignore VPN networks, so a running VPN can't cause a wrong decision
+- Separate, independent Wi-Fi and cellular network callbacks for accurate detection
 - Reacts to default data SIM changes (system broadcast + `multi_sim_data_call` setting observer)
 - 800 ms debounce; settings are compared first and only written when they differ
 - One-tap "use current data SIM as target", no need to look up subscription IDs
@@ -130,7 +130,7 @@ SIM Auto DNS watches network and default-data-SIM changes in the background and 
 
 ### Install & setup
 
-1. **Download the APK**: open the latest successful run under [Actions](https://github.com/intjinfj/sim-auto-dns/actions/workflows/build-apk.yml), download the `app-debug` artifact at the bottom of the page, unzip it and install `app-debug.apk` on your phone.
+1. **Download the APK**: get `app-debug.apk` from the latest [Release](https://github.com/intjinfj/sim-auto-dns/releases/latest) and install it on your phone.
 2. **Grant the permission once over ADB** (enable Developer options → USB debugging first):
 
    ```bash
@@ -164,7 +164,7 @@ adb shell settings get global private_dns_specifier  # current DoT hostname
 
 - The app only changes two system settings: `private_dns_mode` and `private_dns_specifier`.
 - If your DoT server is unreachable on that network, Android may show "Private DNS server cannot be accessed". Try another hostname.
-- If you use a VPN or proxy, it usually handles DNS itself, so Private DNS may not take effect.
+- If you use a proxy tool, it usually handles DNS itself, so Private DNS may not take effect.
 
 ### Build from source
 
