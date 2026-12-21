@@ -25,6 +25,7 @@
 
     <string name="section_switch">自动切换</string>
     <string name="label_master_switch">开启自动切换（后台常驻）</string>
+    <string name="label_hide_recents">在最近任务列表中隐藏（按后台键不显示卡片）</string>
     <string name="btn_run_once">立即检测并执行一次</string>
 
     <string name="section_target">目标 SIM 卡</string>

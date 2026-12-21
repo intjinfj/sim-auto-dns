@@ -126,6 +126,13 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/label_master_switch" />
 
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchHideRecents"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/label_hide_recents" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRunOnce"
                     android:layout_width="wrap_content"

@@ -2,6 +2,7 @@ package com.custom.simautodns
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -38,6 +39,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvDnsMode: TextView
     private lateinit var tvDnsHost: TextView
     private lateinit var switchMaster: CompoundButton
+    private lateinit var switchHideRecents: CompoundButton
     private lateinit var tvTargetSub: TextView
     private lateinit var tilDotHost: TextInputLayout
     private lateinit var etDotHost: EditText
@@ -75,6 +77,7 @@ class MainActivity : AppCompatActivity() {
         tvDnsMode = findViewById(R.id.tvDnsMode)
         tvDnsHost = findViewById(R.id.tvDnsHost)
         switchMaster = findViewById(R.id.switchMaster)
+        switchHideRecents = findViewById(R.id.switchHideRecents)
         tvTargetSub = findViewById(R.id.tvTargetSub)
         tilDotHost = findViewById(R.id.tilDotHost)
         etDotHost = findViewById(R.id.etDotHost)
@@ -96,6 +99,13 @@ class MainActivity : AppCompatActivity() {
 
         switchMaster.isChecked = prefs.masterEnabled
         switchMaster.setOnCheckedChangeListener(switchListener)
+
+        switchHideRecents.isChecked = prefs.hideFromRecents
+        applyHideFromRecents(prefs.hideFromRecents)
+        switchHideRecents.setOnCheckedChangeListener { _, checked ->
+            prefs.hideFromRecents = checked
+            applyHideFromRecents(checked)
+        }
 
         // Make sure the service is running if the switch was left on (e.g. after it was killed).
         if (prefs.masterEnabled) DnsSwitchService.start(this, "打开应用")
@@ -172,6 +182,16 @@ class MainActivity : AppCompatActivity() {
         } else {
             DnsSwitchService.stop(this)
             prefs.addLog("关闭主开关", "后台监听已停止")
+        }
+    }
+
+    /** Hide or show this app's card in the recents list, effective immediately. */
+    private fun applyHideFromRecents(hide: Boolean) {
+        try {
+            val am = getSystemService(ActivityManager::class.java) ?: return
+            am.appTasks.firstOrNull()?.setExcludeFromRecents(hide)
+        } catch (e: Exception) {
+            // Some OEM ROMs may refuse; never crash over this.
         }
     }
 

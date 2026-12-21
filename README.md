@@ -35,6 +35,7 @@ SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改�
 - DoT 主机名可自定义（默认 `1dot1dot1dot1.cloudflare-dns.com`），带格式校验
 - 静默的前台服务常驻，开机自启
 - 显示权限状态、当前网络、当前上网卡、系统私人 DNS 状态，以及最近 10 条切换记录
+- 可选：在最近任务列表中隐藏本应用的卡片（应用内开关）
 - 纯本地运行：无网络请求、无统计、无广告
 
 ### 系统要求
@@ -119,6 +120,7 @@ SIM Auto DNS watches network and default-data-SIM changes in the background and 
 - Custom DoT hostname (default `1dot1dot1dot1.cloudflare-dns.com`) with validation
 - Silent foreground service, starts on boot
 - Shows permission status, current network, current data SIM, system Private DNS state, and the last 10 switch events
+- Optional: hide the app's card from the recents list (in-app toggle)
 - Fully local: no network requests, no analytics, no ads
 - UI is in Simplified Chinese
 

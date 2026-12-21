@@ -24,6 +24,11 @@ class Prefs(context: Context) {
         get() = sp.getInt(KEY_TARGET_SUB, SubscriptionManager.INVALID_SUBSCRIPTION_ID)
         set(value) = sp.edit().putInt(KEY_TARGET_SUB, value).apply()
 
+    /** When true, the app's card is hidden from the recents (recent tasks) list. */
+    var hideFromRecents: Boolean
+        get() = sp.getBoolean(KEY_HIDE_RECENTS, false)
+        set(value) = sp.edit().putBoolean(KEY_HIDE_RECENTS, value).apply()
+
     var dotHost: String
         get() = sp.getString(KEY_DOT_HOST, DEFAULT_DOT_HOST) ?: DEFAULT_DOT_HOST
         set(value) = sp.edit().putString(KEY_DOT_HOST, value).apply()
@@ -69,6 +74,7 @@ class Prefs(context: Context) {
         private const val KEY_MASTER = "master_enabled"
         private const val KEY_TARGET_SUB = "target_sub_id"
         private const val KEY_DOT_HOST = "dot_host"
+        private const val KEY_HIDE_RECENTS = "hide_from_recents"
         private val LOCK = Any()
     }
 }
