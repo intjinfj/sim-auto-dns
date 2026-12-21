@@ -4,7 +4,7 @@
 
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-1.9-7F52FF?logo=kotlin&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)
 [![Build APK](https://github.com/intjinfj/sim-auto-dns/actions/workflows/build-apk.yml/badge.svg)](https://github.com/intjinfj/sim-auto-dns/actions/workflows/build-apk.yml)
 
 ---
@@ -89,7 +89,7 @@ gradle assembleDebug   # 需要 JDK 17、Gradle 8.7、Android SDK 34
 
 ### 许可证
 
-[MIT](LICENSE)
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
 
 ---
 
@@ -174,4 +174,4 @@ gradle assembleDebug   # requires JDK 17, Gradle 8.7, Android SDK 34
 
 ### License
 
-[MIT](LICENSE)
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
