@@ -46,7 +46,7 @@ SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改�
 
 ### 安装与设置
 
-1. **下载 APK**：在 [Releases](https://github.com/intjinfj/sim-auto-dns/releases/latest) 下载最新版的 `app-debug.apk`，传到手机安装。
+1. **下载 APK**：在 [Releases](https://github.com/intjinfj/sim-auto-dns/releases/latest) 下载最新版的 `app-release.apk`，传到手机安装。
 2. **ADB 授权一次**：手机开启「开发者选项 → USB 调试」，连上电脑后执行：
 
    ```bash
@@ -132,7 +132,7 @@ SIM Auto DNS watches network and default-data-SIM changes in the background and 
 
 ### Install & setup
 
-1. **Download the APK**: get `app-debug.apk` from the latest [Release](https://github.com/intjinfj/sim-auto-dns/releases/latest) and install it on your phone.
+1. **Download the APK**: get `app-release.apk` from the latest [Release](https://github.com/intjinfj/sim-auto-dns/releases/latest) and install it on your phone.
 2. **Grant the permission once over ADB** (enable Developer options → USB debugging first):
 
    ```bash
