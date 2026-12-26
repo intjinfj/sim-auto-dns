@@ -43,6 +43,14 @@
     <string name="dns_saved">已保存</string>
     <string name="dns_invalid">格式不正确：只填域名，不要包含 https://、空格或斜杠</string>
 
+    <string name="section_test">连接测试</string>
+    <string name="btn_test_dns">测试当前 DNS 是否连通</string>
+    <string name="test_hint">向当前选的 DNS 发一个加密查询，预设和自定义都可测</string>
+    <string name="test_running">正在测试 %1$s …</string>
+    <string name="test_ok">%1$s 连通，延迟 %2$d ms</string>
+    <string name="test_fail">%1$s 不通：%2$s</string>
+    <string name="test_system_on">系统私人 DNS：已激活（%1$s）</string>
+    <string name="test_system_off">系统私人 DNS：未激活</string>
     <string name="section_tools">快捷设置</string>
     <string name="btn_battery">电池优化设置</string>
     <string name="btn_app_details">应用详情</string>

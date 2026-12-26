@@ -11,7 +11,7 @@
 
 ## 中文
 
-**双卡安卓手机上，只在指定 SIM 卡的移动数据下自动启用「私人 DNS（DoT）」，其余时候自动切回「自动」模式。免 Root、纯本地运行。**
+**双卡安卓手机上，只在指定 SIM 卡的移动数据下自动启用「私人 DNS（DoT）」，其余时候自动切回「自动」模式。免 Root、纯本地运行（仅手动点连接测试时联网）。**
 
 ### 为什么做这个
 
@@ -36,7 +36,8 @@ SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改�
 - 静默的前台服务常驻，开机自启
 - 显示权限状态、当前网络、当前上网卡、系统私人 DNS 状态，以及最近 10 条切换记录
 - 可选：在最近任务列表中隐藏本应用的卡片（应用内开关）
-- 纯本地运行：无网络请求、无统计、无广告
+- 连接测试：底部一键实测当前 DNS 是否连通（加密查询 + 延迟），预设和自定义都可测
+- 纯本地运行：除手动点连接测试外无网络请求、无统计、无广告
 
 ### 系统要求
 
@@ -121,7 +122,8 @@ SIM Auto DNS watches network and default-data-SIM changes in the background and 
 - Silent foreground service, starts on boot
 - Shows permission status, current network, current data SIM, system Private DNS state, and the last 10 switch events
 - Optional: hide the app's card from the recents list (in-app toggle)
-- Fully local: no network requests, no analytics, no ads
+- Connectivity test: one tap at the bottom probes the current DNS server (encrypted query + latency), presets and custom hostnames alike
+- Fully local: no network requests except the manual connectivity test, no analytics, no ads
 - UI is in Simplified Chinese
 
 ### Requirements

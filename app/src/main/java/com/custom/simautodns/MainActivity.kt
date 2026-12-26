@@ -45,6 +45,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etDotHost: MaterialAutoCompleteTextView
     private lateinit var dnsAdapter: DnsChoiceAdapter
     private lateinit var tvLogs: TextView
+    private lateinit var btnTestDns: Button
+    private lateinit var tvTestResult: TextView
 
     private val handler = Handler(Looper.getMainLooper())
     private val refreshRunnable = object : Runnable {
@@ -83,6 +85,8 @@ class MainActivity : AppCompatActivity() {
         tilDotHost = findViewById(R.id.tilDotHost)
         etDotHost = findViewById(R.id.etDotHost)
         tvLogs = findViewById(R.id.tvLogs)
+        btnTestDns = findViewById(R.id.btnTestDns)
+        tvTestResult = findViewById(R.id.tvTestResult)
 
         findViewById<Button>(R.id.btnCopyCommand).setOnClickListener { copyAdbCommand() }
         findViewById<Button>(R.id.btnRunOnce).setOnClickListener { runOnce() }
@@ -90,6 +94,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnSaveDns).setOnClickListener { saveDotHost() }
         findViewById<Button>(R.id.btnBattery).setOnClickListener { openBatterySettings() }
         findViewById<Button>(R.id.btnAppDetails).setOnClickListener { openAppDetails() }
+        btnTestDns.setOnClickListener { testDns() }
 
         setupDnsDropdown()
         etDotHost.setText(prefs.dotHost, false)
@@ -259,6 +264,33 @@ class MainActivity : AppCompatActivity() {
             .filter { host -> PRESET_DNS.none { it.host == host } }
             .map { host -> DnsChoice(getString(R.string.dns_history_label) + " · " + host, host, true) }
         dnsAdapter.setChoices(PRESET_DNS + history)
+    }
+
+    /** Probe the currently selected DNS server; runs off the UI thread. */
+    private fun testDns() {
+        val input = etDotHost.text?.toString()?.trim().orEmpty()
+        val host = if (DnsController.isValidHostname(input)) input else prefs.dotHost
+        btnTestDns.isEnabled = false
+        tvTestResult.visibility = View.VISIBLE
+        tvTestResult.text = getString(R.string.test_running, host)
+        Thread {
+            val result = DnsTester.test(this, host)
+            runOnUiThread {
+                btnTestDns.isEnabled = true
+                val main = if (result.ok) {
+                    getString(R.string.test_ok, result.host, result.latencyMs)
+                } else {
+                    getString(R.string.test_fail, result.host, result.detail)
+                }
+                val system = if (result.systemActive) {
+                    getString(R.string.test_system_on, result.systemServer ?: getString(R.string.unknown))
+                } else {
+                    getString(R.string.test_system_off)
+                }
+                tvTestResult.text = main + "\n" + system
+                prefs.addLog("连接测试", main)
+            }
+        }.start()
     }
 
     private fun copyAdbCommand() {
