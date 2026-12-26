@@ -20,12 +20,12 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.CompoundButton
-import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputLayout
 
 class MainActivity : AppCompatActivity() {
@@ -42,7 +42,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var switchHideRecents: CompoundButton
     private lateinit var tvTargetSub: TextView
     private lateinit var tilDotHost: TextInputLayout
-    private lateinit var etDotHost: EditText
+    private lateinit var etDotHost: MaterialAutoCompleteTextView
+    private lateinit var dnsAdapter: DnsChoiceAdapter
     private lateinit var tvLogs: TextView
 
     private val handler = Handler(Looper.getMainLooper())
@@ -90,7 +91,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnBattery).setOnClickListener { openBatterySettings() }
         findViewById<Button>(R.id.btnAppDetails).setOnClickListener { openAppDetails() }
 
-        etDotHost.setText(prefs.dotHost)
+        setupDnsDropdown()
+        etDotHost.setText(prefs.dotHost, false)
         etDotHost.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 saveDotHost(); true
@@ -224,9 +226,39 @@ class MainActivity : AppCompatActivity() {
         }
         tilDotHost.error = null
         prefs.dotHost = input
-        etDotHost.setText(input)
+        if (PRESET_DNS.none { it.host == input }) prefs.addDotHostHistory(input)
+        refreshDnsChoices()
+        etDotHost.setText(input, false)
         toast(getString(R.string.dns_saved))
         if (prefs.masterEnabled) DnsSwitchService.start(this, "修改 DoT 域名")
+    }
+
+    /** Presets plus saved custom hostnames, shown when the DNS field is tapped. */
+    private fun setupDnsDropdown() {
+        dnsAdapter = DnsChoiceAdapter(this) { host ->
+            prefs.removeDotHostHistory(host)
+            refreshDnsChoices()
+            toast(getString(R.string.dns_history_deleted))
+        }
+        etDotHost.setAdapter(dnsAdapter)
+        refreshDnsChoices()
+        etDotHost.setOnItemClickListener { _, _, position, _ ->
+            val choice = dnsAdapter.getItem(position)
+            etDotHost.setText(choice.host, false)
+            etDotHost.setSelection(choice.host.length)
+            saveDotHost()
+        }
+        etDotHost.setOnClickListener { etDotHost.showDropDown() }
+        etDotHost.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) etDotHost.showDropDown()
+        }
+    }
+
+    private fun refreshDnsChoices() {
+        val history = prefs.dotHostHistory()
+            .filter { host -> PRESET_DNS.none { it.host == host } }
+            .map { host -> DnsChoice(getString(R.string.dns_history_label) + " · " + host, host, true) }
+        dnsAdapter.setChoices(PRESET_DNS + history)
     }
 
     private fun copyAdbCommand() {
@@ -284,5 +316,14 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REFRESH_MS = 2000L
+
+        /** Well-known public DoT servers offered in the dropdown. */
+        private val PRESET_DNS = listOf(
+            DnsChoice("Cloudflare 1.1.1.1", "1dot1dot1dot1.cloudflare-dns.com", false),
+            DnsChoice("Google 8.8.8.8", "dns.google", false),
+            DnsChoice("Quad9 9.9.9.9", "dns.quad9.net", false),
+            DnsChoice("Quad9 9.9.9.10", "dns10.quad9.net", false),
+            DnsChoice("AdGuard", "dns.adguard-dns.com", false)
+        )
     }
 }

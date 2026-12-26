@@ -33,6 +33,25 @@ class Prefs(context: Context) {
         get() = sp.getString(KEY_DOT_HOST, DEFAULT_DOT_HOST) ?: DEFAULT_DOT_HOST
         set(value) = sp.edit().putString(KEY_DOT_HOST, value).apply()
 
+    /** Custom DoT hostnames the user typed (not presets), newest first. */
+    fun dotHostHistory(): List<String> =
+        try {
+            val arr = JSONArray(sp.getString(KEY_DOT_HISTORY, "[]") ?: "[]")
+            (0 until arr.length()).mapNotNull { arr.optString(it).takeIf { h -> h.isNotBlank() } }
+        } catch (e: Exception) {
+            emptyList()
+        }
+
+    fun addDotHostHistory(host: String) {
+        val next = (listOf(host) + dotHostHistory().filter { it != host }).take(MAX_HISTORY)
+        sp.edit().putString(KEY_DOT_HISTORY, JSONArray(next).toString()).apply()
+    }
+
+    fun removeDotHostHistory(host: String) {
+        val next = dotHostHistory().filter { it != host }
+        sp.edit().putString(KEY_DOT_HISTORY, JSONArray(next).toString()).apply()
+    }
+
     fun addLog(reason: String, result: String) {
         val time = SimpleDateFormat("MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
         synchronized(LOCK) {
@@ -69,11 +88,13 @@ class Prefs(context: Context) {
     companion object {
         const val DEFAULT_DOT_HOST = "1dot1dot1dot1.cloudflare-dns.com"
         const val MAX_LOGS = 10
+        const val MAX_HISTORY = 10
         const val KEY_LOGS = "logs"
         private const val FILE = "sim_auto_dns"
         private const val KEY_MASTER = "master_enabled"
         private const val KEY_TARGET_SUB = "target_sub_id"
         private const val KEY_DOT_HOST = "dot_host"
+        private const val KEY_DOT_HISTORY = "dot_host_history"
         private const val KEY_HIDE_RECENTS = "hide_from_recents"
         private val LOCK = Any()
     }

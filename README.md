@@ -32,7 +32,7 @@ SIM Auto DNS 在后台监听网络和默认上网卡的变化，替你自动改�
 - 监听默认上网卡切换（系统广播 + `multi_sim_data_call` 设置变化）
 - 800 ms 防抖；写入前先比对，已经一致就不重复写
 - 一键「将当前上网卡设为目标卡」，不用自己查卡 ID
-- DoT 主机名可自定义（默认 `1dot1dot1dot1.cloudflare-dns.com`），带格式校验
+- DoT 主机名可自定义（默认 `1dot1dot1dot1.cloudflare-dns.com`），带格式校验；点输入框有常用 DNS 下拉列表（Cloudflare / Google / Quad9 / AdGuard），自己输入的会保存为历史记录
 - 静默的前台服务常驻，开机自启
 - 显示权限状态、当前网络、当前上网卡、系统私人 DNS 状态，以及最近 10 条切换记录
 - 可选：在最近任务列表中隐藏本应用的卡片（应用内开关）
@@ -117,7 +117,7 @@ SIM Auto DNS watches network and default-data-SIM changes in the background and 
 - Reacts to default data SIM changes (system broadcast + `multi_sim_data_call` setting observer)
 - 800 ms debounce; settings are compared first and only written when they differ
 - One-tap "use current data SIM as target", no need to look up subscription IDs
-- Custom DoT hostname (default `1dot1dot1dot1.cloudflare-dns.com`) with validation
+- Custom DoT hostname (default `1dot1dot1dot1.cloudflare-dns.com`) with validation; tap the field for a dropdown of well-known servers (Cloudflare / Google / Quad9 / AdGuard), and custom hostnames you enter are saved as history
 - Silent foreground service, starts on boot
 - Shows permission status, current network, current data SIM, system Private DNS state, and the last 10 switch events
 - Optional: hide the app's card from the recents list (in-app toggle)

@@ -36,7 +36,9 @@
     <string name="bind_ok">已绑定目标卡 ID：%1$d</string>
 
     <string name="section_dns">指定 DNS（DoT）</string>
-    <string name="hint_dot_host">DoT 主机名，例如 dns.google</string>
+    <string name="hint_dot_host">DoT 主机名，点开可选常用 DNS</string>
+    <string name="dns_history_label">历史记录</string>
+    <string name="dns_history_deleted">已删除这条历史记录</string>
     <string name="btn_save">保存</string>
     <string name="dns_saved">已保存</string>
     <string name="dns_invalid">格式不正确：只填域名，不要包含 https://、空格或斜杠</string>
